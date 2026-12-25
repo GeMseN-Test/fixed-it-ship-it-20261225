@@ -24,6 +24,8 @@ def check(line):
     if line != line.strip() or "\n" in line or "\r" in line:
         raise ValueError("line must be one clean line of text")
     line.encode("utf-8")
+    if "  " in line:
+        raise ValueError("line must not carry double spaces")
     return line
 
 
