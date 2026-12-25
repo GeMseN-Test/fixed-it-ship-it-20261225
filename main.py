@@ -21,7 +21,7 @@ def check(line):
     """Refuse anything the gate would refuse."""
     if not 1 <= len(line) <= 280:
         raise ValueError("line must be 1 to 280 characters")
-    if line != line.strip() or "\n" in line or "\r" in line:
+    if line != line.strip() or "\n" in line or "\r" in line or "\t" in line:
         raise ValueError("line must be one clean line of text")
     line.encode("utf-8")
     if "  " in line:
